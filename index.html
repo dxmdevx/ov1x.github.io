@@ -9,8 +9,8 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="ov1x">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#e6e9fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1f1ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="ov1x">
@@ -26,10 +26,13 @@
 <meta name="twitter:description" content="Real-time Discord status, activity and contact for ov1x.">
 <meta name="twitter:image" content="https://ov1x.is-a.dev/og.png">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';base-uri 'self';object-src 'none';form-action 'none';img-src 'self' data: https://cdn.discordapp.com https://media.discordapp.net https://i.scdn.co;style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src https://api.lanyard.rest wss://api.lanyard.rest">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';base-uri 'self';object-src 'none';form-action 'none';img-src 'self' data: https://cdn.discordapp.com https://media.discordapp.net https://i.scdn.co;style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;script-src 'unsafe-inline';connect-src https://api.lanyard.rest wss://api.lanyard.rest">
 
 <link rel="preconnect" href="https://api.lanyard.rest">
 <link rel="preconnect" href="https://cdn.discordapp.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&display=swap" media="print" onload="this.media='all'">
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23a9c4ff'/%3E%3Cstop offset='1' stop-color='%23c79bff'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3C/svg%3E">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://ov1x.is-a.dev/","name":"ov1x — Live Discord Profile","mainEntity":{"@type":"Person","name":"ov1x","url":"https://ov1x.is-a.dev/","email":"mailto:dxm.dev@atomicmail.io","sameAs":["https://discord.com/users/1045863666412687380"]}}</script>
@@ -38,17 +41,14 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 :root{
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font:ui-rounded,"SF Pro Rounded","Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   --txt:#1d1d1f;--txt2:rgba(60,60,67,.72);--txt3:rgba(60,60,67,.5);
   --glass:rgba(255,255,255,.14);--fill:rgba(255,255,255,.22);--fill-h:rgba(255,255,255,.42);--toast:rgba(255,255,255,.7);
   --stroke:rgba(255,255,255,.75);--hair:rgba(0,0,0,.08);--ring:#eef0fa;
   --bar:rgba(246,246,250,.55);--accent:#007aff;--blurple:#5865f2;
   --shadow:0 40px 90px -30px rgba(40,50,120,.45),0 0 0 .5px rgba(0,0,0,.1);
   --st:#8e8e93;
-  --wall:radial-gradient(55% 45% at 12% 18%,#9ec0ff,transparent 62%),
-         radial-gradient(45% 45% at 88% 22%,#f6b3e3,transparent 62%),
-         radial-gradient(65% 55% at 60% 100%,#b6a2ff,transparent 62%),
-         linear-gradient(160deg,#dde7ff,#f1e5fa 55%,#e1dbff);
+  --bg:#f1f1ef;--ink:#141414;
 }
 @media (prefers-color-scheme:dark){:root{
   --txt:#f5f5f7;--txt2:rgba(235,235,245,.68);--txt3:rgba(235,235,245,.4);
@@ -56,8 +56,7 @@
   --stroke:rgba(255,255,255,.12);--hair:rgba(255,255,255,.08);--ring:#161618;
   --bar:rgba(18,18,20,.55);--accent:#0a84ff;--blurple:#f5f5f7;
   --shadow:0 40px 90px -30px rgba(0,0,0,.6);
-  --wall:linear-gradient(125deg,transparent 30%,rgba(255,255,255,.035) 44%,rgba(255,255,255,.055) 50%,rgba(255,255,255,.035) 56%,transparent 70%),
-         radial-gradient(120% 90% at 50% 40%,#0b0b0d,#000 75%);
+  --bg:#050505;--ink:#ededed;
 }
 }
 body[data-status=online]{--st:#30d158}
@@ -71,78 +70,38 @@ body{
   padding:calc(28px + max(4vh,24px)) 16px 40px;
   -webkit-font-smoothing:antialiased;
 }
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--wall)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:radial-gradient(circle,color-mix(in srgb,var(--ink) 10%,transparent) 1px,transparent 1.3px) 0 0/22px 22px,
+             radial-gradient(120% 90% at 50% 45%,var(--bg) 55%,color-mix(in srgb,var(--bg) 86%,var(--ink)))}
+
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px;border-radius:8px}
 
-/* ── soap bubbles ── */
-.bubbles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
-.bubbles i{
-  position:absolute;width:var(--s);height:var(--s);left:var(--l);top:var(--t);border-radius:50%;
-  background:
-    radial-gradient(circle at 30% 26%,rgba(255,255,255,.9) 0 3%,rgba(255,255,255,.22) 12%,transparent 34%),
-    radial-gradient(circle at 72% 80%,rgba(255,255,255,.3),transparent 30%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),
-    inset 10px -12px 28px rgba(110,170,255,.35),
-    inset -12px 10px 28px rgba(255,120,210,.3),
-    inset 0 -6px 34px rgba(130,255,220,.18);
-  animation:drift var(--d) ease-in-out infinite alternate;will-change:transform;
-}
-.bubbles i:nth-child(1){--s:180px;--l:6%;--t:58%;--d:14s;--x:30px;--y:-60px}
-.bubbles i:nth-child(2){--s:90px;--l:78%;--t:12%;--d:11s;--x:-24px;--y:40px}
-.bubbles i:nth-child(3){--s:240px;--l:70%;--t:62%;--d:18s;--x:-40px;--y:-50px}
-.bubbles i:nth-child(4){--s:60px;--l:20%;--t:16%;--d:9s;--x:20px;--y:30px}
-.bubbles i:nth-child(5){--s:120px;--l:44%;--t:84%;--d:13s;--x:26px;--y:-70px}
-@keyframes drift{to{transform:translate3d(var(--x),var(--y),0)}}
-
-/* ── galaxy (dark only): stars + shooting stars ── */
-.sky{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
-.sky::before,.sky::after{content:"";position:absolute;inset:0}
-.sky::before{
-  background-image:
-    radial-gradient(1px 1px at 23px 41px,#fff,transparent),
-    radial-gradient(1px 1px at 97px 173px,rgba(255,255,255,.8),transparent),
-    radial-gradient(1.5px 1.5px at 151px 62px,#fff,transparent),
-    radial-gradient(1px 1px at 210px 211px,rgba(255,255,255,.7),transparent),
-    radial-gradient(1px 1px at 61px 229px,rgba(255,255,255,.8),transparent),
-    radial-gradient(1px 1px at 183px 128px,rgba(255,255,255,.6),transparent),
-    radial-gradient(1px 1px at 330px 90px,rgba(255,255,255,.75),transparent),
-    radial-gradient(1.5px 1.5px at 290px 260px,rgba(255,255,255,.9),transparent),
-    radial-gradient(1px 1px at 120px 310px,#fff,transparent),
-    radial-gradient(1px 1px at 360px 330px,rgba(255,255,255,.55),transparent);
-  background-size:380px 360px;
-}
-.sky::after{
-  background-image:
-    radial-gradient(2px 2px at 70px 90px,#fff,transparent),
-    radial-gradient(1.5px 1.5px at 420px 300px,#fff,transparent),
-    radial-gradient(2px 2px at 260px 470px,#fff,transparent),
-    radial-gradient(1.5px 1.5px at 520px 120px,#fff,transparent);
-  background-size:600px 560px;
-  animation:twinkle 4s ease-in-out infinite alternate;
-}
-@keyframes twinkle{from{opacity:.25}to{opacity:1}}
-.sky i{
-  position:absolute;top:var(--t);left:var(--l);width:var(--w,140px);height:1.5px;border-radius:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15) 40%,#fff);
-  transform-origin:0 50%;opacity:0;
-  animation:shoot var(--d) linear var(--dl) infinite;will-change:transform,opacity;
-}
-.sky i::after{content:"";position:absolute;right:-2px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.85)}
-.sky i:nth-child(1){--t:6%;--l:62%;--d:7s;--dl:.8s}
-.sky i:nth-child(2){--t:-4%;--l:30%;--d:9s;--dl:3.5s;--w:110px}
-.sky i:nth-child(3){--t:18%;--l:95%;--d:11s;--dl:6s;--w:170px}
-.sky i:nth-child(4){--t:2%;--l:82%;--d:13s;--dl:9s;--w:120px}
-@keyframes shoot{
-  0%{opacity:0;transform:rotate(145deg) translateX(0)}
-  2%{opacity:1}
-  9%{opacity:0;transform:rotate(145deg) translateX(min(70vw,700px))}
-  100%{opacity:0;transform:rotate(145deg) translateX(min(70vw,700px))}
-}
-@media (prefers-color-scheme:dark){
-  .sky{display:block}
-}
+/* ── HUD background ── */
+.hud{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;color:var(--ink);contain:strict}
+.hud svg{position:absolute;top:50%;height:min(88vh,820px);width:auto;transform:translateY(-50%)}
+.hud .l{left:max(0px,calc(50% - 660px))}
+.hud .r{right:max(0px,calc(50% - 660px))}
+.hud text{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:3px}
+.hud .fx{transform-box:fill-box;transform-origin:center}
+.scan{position:absolute;left:0;right:0;top:0;height:140px;
+  background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--ink) 3%,transparent) 85%,color-mix(in srgb,var(--ink) 10%,transparent) 99%,transparent);
+  animation:scan 8s linear infinite;will-change:transform}
+@keyframes scan{from{transform:translateY(-140px)}to{transform:translateY(100vh)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.6,0,.2,1) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.blink{animation:blink 1.8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lock{animation:lock 3.4s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes lock{0%{transform:scale(1.4);opacity:0}22%{transform:scale(1);opacity:1}82%{opacity:1}100%{transform:scale(1);opacity:0}}
+.spin{animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float{animation:float 5s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-12px)}}
+.chev path{opacity:.15;animation:chev 1.8s ease-in-out infinite}
+.chev path:nth-child(2){animation-delay:.2s}.chev path:nth-child(3){animation-delay:.4s}
+@keyframes chev{30%{opacity:1}65%{opacity:.15}}
 
 /* ── menu bar ── */
 .menubar{
@@ -187,7 +146,7 @@ a{color:inherit;text-decoration:none}
   transition:box-shadow .4s;
 }
 .sdot{position:absolute;right:4px;bottom:4px;width:22px;height:22px;border-radius:50%;background:var(--st);border:4px solid var(--ring);transition:background .3s}
-h1{font-size:26px;font-weight:700;letter-spacing:-.022em;line-height:1.15}
+h1{font-size:27px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
 .handle{margin-top:2px;padding:2px 8px;border-radius:7px;font-size:14px;color:var(--txt2);display:inline-flex;gap:6px;align-items:center}
 .handle:hover:not(:disabled){background:var(--fill)}
 .handle:disabled{cursor:default}
@@ -205,7 +164,8 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.022em;line-height:1.15}
 .cstatus img{width:18px;height:18px}
 
 .actions{display:flex;gap:10px;margin-top:20px}
-.btn{flex:1;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;transition:transform .12s,background .2s,filter .2s}
+.btn{flex:1;min-width:0;white-space:nowrap;padding:0 10px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;transition:transform .12s,background .2s,filter .2s}
+.btn svg{flex:none}
 .btn:active{transform:scale(.97)}
 .btn.pri{background:var(--blurple);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px -6px var(--blurple)}
 .btn.pri:hover{filter:brightness(1.08)}
@@ -235,7 +195,11 @@ h2{font-size:13px;font-weight:600;color:var(--txt2);margin:0 0 7px 6px}
 .row dt{color:var(--txt2)}
 .row dd{text-align:right}
 .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;list-style:none}
-.tags li{padding:3px 10px;border-radius:999px;font-size:12.5px;background:var(--fill-h);box-shadow:inset 0 0 0 .5px var(--hair)}
+.tags li{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12.5px;background:var(--fill-h);box-shadow:inset 0 0 0 .5px var(--hair)}
+
+.ico{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.ic{display:inline-flex;align-items:center;gap:6px}
+.thumb .ico{width:24px;height:24px;opacity:.6}
 
 /* notification banner */
 #toast{
@@ -250,15 +214,12 @@ h2{font-size:13px;font-weight:600;color:var(--txt2);margin:0 0 7px 6px}
   .menubar .dim{display:none}
   .wbody{padding:24px 16px 16px}
   #toast{left:14px;right:14px;text-align:center}
-  .bubbles i:nth-child(3){--s:160px}
+  .hud svg{height:72vh;opacity:.5}
+  .hud .l{left:-60px}.hud .r{right:-60px}
 }
 @media (prefers-color-scheme:dark){
   .btn.pri{color:#000;box-shadow:inset 0 1px 0 #fff,0 6px 20px -8px rgba(255,255,255,.35)}
   .av{background:linear-gradient(135deg,#2c2c2e,#1c1c1e)}
-  .bubbles i{
-    opacity:.5;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 10px -12px 28px rgba(255,255,255,.08),inset -12px 10px 28px rgba(255,255,255,.06);
-  }
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -266,9 +227,50 @@ h2{font-size:13px;font-weight:600;color:var(--txt2);margin:0 0 7px 6px}
 </style>
 </head>
 <body data-status="offline">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/></symbol>
+</svg>
 
-<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="hud" aria-hidden="true">
+  <svg class="l" viewBox="0 0 300 820" fill="none" stroke="currentColor" stroke-width="2">
+    <rect x="52" y="40" width="16" height="16"/><rect x="56" y="44" width="8" height="8" fill="currentColor" stroke="none" class="blink"/>
+    <path d="M52 78h16M60 70v16M52 108l8-11 8 11z"/>
+    <line class="draw" pathLength="1" x1="60" y1="130" x2="60" y2="640"/>
+    <line class="draw" pathLength="1" x1="74" y1="190" x2="74" y2="560" stroke-width="1" style="animation-delay:.5s"/>
+    <path d="M60 160h-10M60 184h-5M60 208h-5M60 232h-10M60 256h-5M60 280h-5M60 304h-10M60 328h-5M60 352h-5M60 376h-10M60 400h-5M60 424h-5M60 448h-10M60 472h-5M60 496h-5M60 520h-10M60 544h-5M60 568h-5M60 592h-10M60 616h-5" stroke-width="1.5"/>
+    <g class="chev" stroke-width="2.5"><path d="M50 662l10 10 10-10"/><path d="M50 680l10 10 10-10"/><path d="M50 698l10 10 10-10"/></g>
+    <g class="fx lock"><path d="M150 186v-16h16M204 170h16v16M220 224v16h-16M166 240h-16v-16"/></g>
+    <path d="M185 198v14M178 205h14"/>
+    <g class="fx float"><path d="M205 300v84M163 342h84" stroke-width="18"/></g>
+    <clipPath id="hc"><rect x="160" y="440" width="90" height="34"/></clipPath>
+    <rect x="160" y="440" width="90" height="34"/><path d="M136 474l34-34M148 474l34-34M160 474l34-34M172 474l34-34M184 474l34-34M196 474l34-34M208 474l34-34M220 474l34-34M232 474l34-34M244 474l34-34" clip-path="url(#hc)" stroke-width="3"/>
+    <rect x="168" y="530" width="8" height="8" fill="currentColor" stroke="none" class="blink" style="animation-delay:0.00s"/><rect x="182" y="530" width="8" height="8" fill="currentColor" stroke="none"/><rect x="196" y="530" width="8" height="8" fill="currentColor" stroke="none" class="blink" style="animation-delay:0.46s"/><rect x="168" y="544" width="8" height="8" fill="currentColor" stroke="none"/><rect x="182" y="544" width="8" height="8" fill="currentColor" stroke="none" class="blink" style="animation-delay:0.92s"/><rect x="196" y="544" width="8" height="8" fill="currentColor" stroke="none"/><rect x="168" y="558" width="8" height="8" fill="currentColor" stroke="none" class="blink" style="animation-delay:1.38s"/><rect x="182" y="558" width="8" height="8" fill="currentColor" stroke="none"/><rect x="196" y="558" width="8" height="8" fill="currentColor" stroke="none" class="blink" style="animation-delay:1.84s"/>
+    <text transform="translate(108 520) rotate(-90)" fill="currentColor" stroke="none">OV1X / LIVE / 01</text>
+    <g class="fx spin"><circle cx="215" cy="660" r="24" stroke-dasharray="28 10"/></g>
+    <path d="M215 626v14M215 680v14M181 660h14M235 660h14" stroke-width="1.5"/>
+    <path d="M232 744v-10h10M262 734h10v10M272 764v10h-10M242 774h-10v-10" stroke-width="1.5"/>
+  </svg>
+  <svg class="r" viewBox="0 0 300 820" fill="none" stroke="currentColor" stroke-width="2">
+    <g fill="currentColor" stroke="none"><rect x="60" y="60" width="6" height="36"/><rect x="72" y="60" width="4" height="36"/><rect x="82" y="60" width="8" height="36"/><rect x="96" y="60" width="2" height="36"/><rect x="108" y="60" width="4" height="36"/><rect x="118" y="60" width="2" height="36"/><rect x="128" y="60" width="6" height="36"/><rect x="140" y="60" width="4" height="36"/></g>
+    <g class="chev" stroke-width="2.5"><path d="M230 150l10-10 10 10"/><path d="M230 132l10-10 10 10"/><path d="M230 114l10-10 10 10"/></g>
+    <line class="draw" pathLength="1" x1="240" y1="170" x2="240" y2="700" style="animation-delay:.3s"/>
+    <line class="draw" pathLength="1" x1="226" y1="240" x2="226" y2="620" stroke-width="1" style="animation-delay:.8s"/>
+    <path d="M240 200h10M240 224h5M240 248h5M240 272h10M240 296h5M240 320h5M240 344h10M240 368h5M240 392h5M240 416h10M240 440h5M240 464h5M240 488h10M240 512h5M240 536h5M240 560h10M240 584h5M240 608h5M240 632h10M240 656h5M240 680h5" stroke-width="1.5"/>
+    <path d="M170 160v14M163 167h14" stroke-width="1.5"/>
+    <g class="fx float" style="animation-delay:-2s" fill="currentColor" stroke="none"><path d="M78 300h20l-34 84H44z"/><path d="M118 300h20l-34 84H84z"/></g>
+    <g class="fx spin" style="animation-duration:20s"><circle cx="110" cy="460" r="38" stroke-dasharray="50 14 6 14"/></g>
+    <path d="M110 446l14 14-14 14-14-14z" fill="currentColor" stroke="none" class="fx blink" style="animation-duration:2.4s"/>
+    <g class="fx lock" style="animation-delay:1.7s"><path d="M50 556v-14h14M96 542h14v14M110 588v14H96M64 602H50v-14"/></g>
+    <path d="M80 566v12M74 572h12"/>
+    <rect x="150" y="640" width="8" height="8" fill="currentColor" stroke="none" class="blink" style="animation-delay:0.00s"/><rect x="164" y="640" width="8" height="8" fill="currentColor" stroke="none"/><rect x="178" y="640" width="8" height="8" fill="currentColor" stroke="none"/><rect x="192" y="640" width="8" height="8" fill="currentColor" stroke="none" class="blink" style="animation-delay:0.93s"/><rect x="150" y="654" width="8" height="8" fill="currentColor" stroke="none"/><rect x="164" y="654" width="8" height="8" fill="currentColor" stroke="none"/><rect x="178" y="654" width="8" height="8" fill="currentColor" stroke="none" class="blink" style="animation-delay:1.86s"/><rect x="192" y="654" width="8" height="8" fill="currentColor" stroke="none"/>
+    <text id="hudSt" transform="translate(200 600) rotate(-90)" fill="currentColor" stroke="none">PRESENCE / OFFLINE</text>
+    <path d="M110 740h14M117 733v14" stroke-width="1.5"/>
+  </svg>
+  <div class="scan"></div>
+</div>
 
 <header class="menubar">
   <b>ov1x</b><span class="dim">Profile</span>
@@ -323,8 +325,8 @@ h2{font-size:13px;font-weight:600;color:var(--txt2);margin:0 0 7px 6px}
       <h2 id="aboutH">About</h2>
       <dl class="group">
         <div class="row"><dt>Pronouns</dt><dd>He / Him</dd></div>
-        <div class="row"><dt>From</dt><dd>🌙 Earth</dd></div>
-        <div class="row"><dt>Into</dt><dd><ul class="tags"><li>🎵 Music</li><li>💻 Code</li><li>🎮 Games</li></ul></dd></div>
+        <div class="row"><dt>From</dt><dd class="ic"><svg class="ico"><use href="#i-moon"/></svg>Earth</dd></div>
+        <div class="row"><dt>Into</dt><dd><ul class="tags"><li><svg class="ico"><use href="#i-music"/></svg>Music</li><li><svg class="ico"><use href="#i-code"/></svg>Code</li><li><svg class="ico"><use href="#i-game"/></svg>Games</li></ul></dd></div>
       </dl>
     </section>
   </div>
@@ -353,7 +355,7 @@ $('mail').onclick = () => copy(EMAIL, 'email');
 
 /* menu-bar clock — ticks once a minute */
 const clock = $('clock');
-const fmt = new Intl.DateTimeFormat(undefined, { weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit' });
+const fmt = new Intl.DateTimeFormat('en-US', { weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit' });
 (function tick() {
   const d = new Date();
   clock.textContent = fmt.format(d); clock.dateTime = d.toISOString();
@@ -380,6 +382,7 @@ const tile = (src, icon, title, lines, extra = '') => `
     <div class="info"><b>${esc(title)}</b>${lines.filter(Boolean).map(l => `<span>${esc(l)}</span>`).join('')}${extra}</div>
   </div>`;
 
+const icon = n => `<svg class="ico"><use href="#i-${n}"/></svg>`;
 let timer = null;
 function tickLive() {
   const now = Date.now();
@@ -412,6 +415,7 @@ function render(d) {
   const st = LABEL[d.discord_status] ? d.discord_status : 'offline';
   document.body.dataset.status = st;
   $('sVal').textContent = LABEL[st];
+  $('hudSt').textContent = 'PRESENCE / ' + LABEL[st].toUpperCase();
 
   const acts = d.activities || [];
   const cs = acts.find(a => a.type === 4), c = $('cStatus');
@@ -428,12 +432,12 @@ function render(d) {
   const sp = d.listening_to_spotify && d.spotify;
   if (sp) {
     const t = sp.timestamps;
-    html += tile(sp.album_art_url, '🎵', sp.song, [sp.artist, sp.album],
+    html += tile(sp.album_art_url, icon('music'), sp.song, [sp.artist, sp.album],
       t ? `<div class="bar"><i data-s="${+t.start}" data-e="${+t.end}"></i></div>` : '');
   }
   for (const a of acts) {
     if (a.type === 4 || (sp && a.type === 2 && a.name === 'Spotify')) continue;
-    html += tile(asset(a, a.assets?.large_image), '🎮', a.name, [a.details, a.state],
+    html += tile(asset(a, a.assets?.large_image), icon('game'), a.name, [a.details, a.state],
       a.timestamps?.start ? `<span class="el" data-s="${+a.timestamps.start}"></span>` : '');
   }
   act.innerHTML = html || '<p class="empty">Not doing anything right now</p>';
